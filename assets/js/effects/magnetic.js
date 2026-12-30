@@ -3,7 +3,7 @@
 // 只在有滑鼠（hover: hover 且 pointer: fine）且未要求減少動態時啟用。
 
 const STIFFNESS = 170; // 彈簧剛度
-const DAMPING = 13;    // 阻尼（越小回彈越明顯）
+const DAMPING = 14;    // 阻尼（越小回彈越明顯）
 
 export function createMagnetic(elements) {
   const items = [...elements].map((el) => ({
@@ -26,7 +26,7 @@ export function createMagnetic(elements) {
         const pull = 1 - dist / reach;
         let tx = dx * it.strength * (0.55 + pull * 0.45);
         let ty = dy * it.strength * (0.55 + pull * 0.45);
-        const max = Math.min(r.height * 0.45, 26); // 位移上限，避免相鄰按鈕互相重疊
+        const max = Math.min(r.height * 0.3, 16); // 位移上限，避免相鄰按鈕互相重疊
         const len = Math.hypot(tx, ty);
         if (len > max) { tx *= max / len; ty *= max / len; }
         it.tx = tx; it.ty = ty;
@@ -44,7 +44,7 @@ export function createMagnetic(elements) {
 
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(now) {
-    const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
+    const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000));
     last = now;
     let moving = false;
     for (const it of items) {

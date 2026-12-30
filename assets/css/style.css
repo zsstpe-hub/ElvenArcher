@@ -57,7 +57,7 @@ p { margin: 0 0 1em; }
 .btn-ghost:hover { border-color: rgba(139, 233, 255, 0.7); }
 .btn-xl { min-height: 60px; padding: 0 36px; font-size: 1.1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.actions.center { justify-content: center; gap: 28px; }
+.actions.center { justify-content: center; gap: 40px; }
 
 /* 特效區塊共用 */
 .fx { position: relative; overflow: hidden; isolation: isolate; }

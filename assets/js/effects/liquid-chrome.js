@@ -160,7 +160,7 @@ export async function createLiquidChrome(canvas, { quality, onFail } = {}) {
   function render() { renderer.render(scene, camera); }
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now;
     uniforms.uTime.value += dt;
     uniforms.uMouseAmp.value += (mouseTarget - uniforms.uMouseAmp.value) * Math.min(1, dt * 4);

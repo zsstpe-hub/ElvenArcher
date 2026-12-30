@@ -136,7 +136,7 @@ export function createStarfield(canvas, { quality } = {}) {
 
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now; t += dt;
     draw(dt, false);
     raf = requestAnimationFrame(frame);
