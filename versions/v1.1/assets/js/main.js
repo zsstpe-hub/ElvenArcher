@@ -3,6 +3,9 @@
 // 離開畫面就暫停、偵測掉幀自動降級、尊重 prefers-reduced-motion、提供手動切換面板。
 import { createMagnetic } from "./effects/magnetic.js";
 
+// 版本參數（index.html 以 main.js?v=版本 載入）一路帶到各特效模組，改版後瀏覽器不會拿到舊快取
+const V = new URL(import.meta.url).search;
+
 const LEVELS = { high: "高畫質", low: "省電", static: "靜態" };
 const $ = (s) => document.querySelector(s);
 const reducedMQ = matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,15 +72,15 @@ const defs = {
   chrome: {
     section: $("#hero"),
     needsWebGL: true,
-    create: async (q, fail) => (await import("./effects/liquid-chrome.js")).createLiquidChrome($("#chrome-canvas"), { quality: q, onFail: fail }),
+    create: async (q, fail) => (await import(`./effects/liquid-chrome.js${V}`)).createLiquidChrome($("#chrome-canvas"), { quality: q, onFail: fail }),
   },
   particles: {
     section: $("#particles"),
-    create: async (q, fail) => (await import("./effects/particles.js")).createParticles($("#particles-bg"), { quality: q, onFail: fail }), // tsParticles 4 需要 OffscreenCanvas，舊瀏覽器會改用 CSS 點陣背景
+    create: async (q, fail) => (await import(`./effects/particles.js${V}`)).createParticles($("#particles-bg"), { quality: q, onFail: fail }), // tsParticles 4 需要 OffscreenCanvas，舊瀏覽器會改用 CSS 點陣背景
   },
   stars: {
     section: $("#starfield"),
-    create: async (q) => (await import("./effects/starfield.js")).createStarfield($("#star-canvas"), { quality: q }),
+    create: async (q) => (await import(`./effects/starfield.js${V}`)).createStarfield($("#star-canvas"), { quality: q }),
   },
   hyper: {
     section: $("#hyperspeed"),
@@ -86,12 +89,12 @@ const defs = {
       const canvas = $("#hyper-canvas");
       if (webgl) {
         let failed = false;
-        const fx = await (await import("./effects/hyperspeed.js")).createHyperspeed(canvas, { quality: q, onFail: (e) => { failed = true; report("hyper-webgl", e); }, onSpeed: showSpeed });
+        const fx = await (await import(`./effects/hyperspeed.js${V}`)).createHyperspeed(canvas, { quality: q, onFail: (e) => { failed = true; report("hyper-webgl", e); }, onSpeed: showSpeed });
         if (fx && !failed) return fx;
       }
       const fresh = canvas.cloneNode(); // 已拿過 WebGL context 的 canvas 不能再拿 2D，換一張
       canvas.replaceWith(fresh);
-      return (await import("./effects/hyperspeed-2d.js")).createHyperspeed2D(fresh, { quality: q, onSpeed: showSpeed });
+      return (await import(`./effects/hyperspeed-2d.js${V}`)).createHyperspeed2D(fresh, { quality: q, onSpeed: showSpeed });
     },
   },
 };
