@@ -21,7 +21,7 @@ async function walk(dir) {
 const jsFiles = await walk(path.join(root, "assets", "js"));
 for (const f of jsFiles) {
   const src = await readFile(f, "utf8");
-  try { await transform(src, { loader: "js", format: "esm", target: "es2020" }); console.log("✓ 語法", path.relative(root, f)); }
+  try { await transform(src, { loader: "js", format: "esm", target: "es2022" }); console.log("✓ 語法", path.relative(root, f)); }
   catch (e) { fail(`${path.relative(root, f)}：${e.message}`); }
   for (const m of src.matchAll(/(?:import\s*\(|from\s+)["'](\.[^"']+)["']/g)) {
     try { await access(path.resolve(path.dirname(f), m[1])); } catch { fail(`${path.relative(root, f)} 引用不存在的 ${m[1]}`); }

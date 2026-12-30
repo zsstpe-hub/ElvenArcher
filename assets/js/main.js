@@ -1,10 +1,9 @@
 // 精靈射手 Elven Archer — 特效管理
 // 負責：偵測裝置能力 → 決定品質（高畫質／省電／靜態）、看到區塊才建立並播放特效、
 // 離開畫面就暫停、偵測掉幀自動降級、尊重 prefers-reduced-motion、提供手動切換面板。
-import { createMagnetic } from "./effects/magnetic.js";
-
 // 版本參數（index.html 以 main.js?v=版本 載入）一路帶到各特效模組，改版後瀏覽器不會拿到舊快取
 const V = new URL(import.meta.url).search;
+const { createMagnetic } = await import(`./effects/magnetic.js${V}`);
 
 const LEVELS = { high: "高畫質", low: "省電", static: "靜態" };
 const $ = (s) => document.querySelector(s);
