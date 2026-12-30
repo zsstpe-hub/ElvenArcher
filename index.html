@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=1.4">
+<link rel="stylesheet" href="assets/css/style.css?v=1.4.1">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
@@ -117,7 +117,7 @@
       <p class="lead">把滑鼠慢慢移近下面的按鈕，它們會被吸過來，離開後彈回原位。</p>
       <div class="actions center">
         <button class="btn btn-primary btn-xl magnetic" type="button" data-strength="0.45" data-msg="這是虛構公司的示範網站，不會送出任何資料。"><span class="mag-inner">預約展示</span></button>
-        <button class="btn btn-ghost btn-xl magnetic" type="button" data-strength="0.45" data-msg="感謝你的興趣！這裡只是特效練習，沒有真的合作窗口。"><span class="mag-inner">合作洽詢</span></button>
+        <button class="btn btn-ghost btn-xl magnetic" id="mail-btn" type="button" data-strength="0.45"><span class="mag-inner">合作洽詢</span></button>
       </div>
       <p class="toast" id="toast" role="status" aria-live="polite"></p>
     </div>
@@ -146,6 +146,6 @@
   </div>
 </div>
 
-<script type="module" src="assets/js/main.js?v=1.4"></script>
+<script type="module" src="assets/js/main.js?v=1.4.1"></script>
 </body>
 </html>

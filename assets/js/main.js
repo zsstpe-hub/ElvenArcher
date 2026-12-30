@@ -188,6 +188,12 @@ window.addEventListener("keyup", (e) => { if (e.key === " " && document.activeEl
 // ---- 聯絡按鈕訊息 ----
 const toast = $("#toast");
 document.querySelectorAll("[data-msg]").forEach((b) => b.addEventListener("click", () => { toast.textContent = b.dataset.msg; }));
+// 合作洽詢：點擊時才組出 mailto，網頁與原始碼都不出現完整信箱（減少垃圾郵件）
+$("#mail-btn").addEventListener("click", () => {
+  const u = ["z", "s", "s", ".", "t", "p", "e"].join(""), d = ["gm", "ail", ".c", "om"].join("");
+  toast.textContent = "正在開啟郵件程式…";
+  location.href = "mai" + "lto:" + u + String.fromCharCode(64) + d + "?subject=" + encodeURIComponent("精靈射手 合作洽詢");
+});
 
 // ---- 掉幀偵測：自動模式下連續 3 秒平均低於門檻就降一級 ----
 let frames = 0, slowSeconds = 0, lastCheck = performance.now();
