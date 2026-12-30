@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精靈射手 Elven Archer｜科技特效形象網站</title>
+<meta name="claude:search" content="虛構科技公司「精靈射手 Elven Archer」的深色科技風形象網站，用來示範五種網頁特效：互動粒子連線、WebGL 液態金屬鏡面、多層宇宙星空與流星、按住加速的光速穿越，以及會被滑鼠吸過去再彈回的磁吸按鈕。黑底銀色與冷光配色，可切換高畫質、省電、靜態模式。">
+<meta name="description" content="精靈射手 Elven Archer（虛構公司）科技形象網站：互動粒子、液態金屬、宇宙星空、光速穿越、磁吸按鈕五種特效示範。">
+<meta name="theme-color" content="#04060d">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#hero" aria-label="精靈射手 Elven Archer 首頁">
+    <span class="brand-mark"><img src="assets/img/elven-archer-mark-96.webp" srcset="assets/img/elven-archer-mark-96.webp 1x, assets/img/elven-archer-mark-192.webp 2x" width="44" height="44" alt=""></span>
+    <span class="brand-name">精靈射手<small>ELVEN ARCHER</small></span>
+  </a>
+  <nav aria-label="主要導覽">
+    <ul class="links">
+      <li><a href="#particles">技術</a></li>
+      <li><a href="#starfield">願景</a></li>
+      <li><a href="#hyperspeed">體驗</a></li>
+      <li><a href="#contact">聯絡</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-ghost magnetic nav-cta" href="#contact" data-strength="0.3"><span class="mag-inner">預約展示</span></a>
+</header>
+
+<main id="main">
+  <!-- 特效 2：液態金屬 -->
+  <section class="hero fx" id="hero" data-fx="chrome" aria-labelledby="hero-title">
+    <canvas class="fx-canvas" id="chrome-canvas" aria-hidden="true"></canvas>
+    <div class="fx-fallback chrome-fallback" aria-hidden="true"></div>
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <p class="fx-tag"><span>特效 2</span>液態金屬 Liquid Chrome · WebGL</p>
+        <h1 id="hero-title">一箭命中<br>每一道光的方向</h1>
+        <p class="lead">精靈射手打造光子運算與精準視覺 AI，讓資料像銀色流體一樣即時回應。移動滑鼠或手指，在液態金屬上畫出波紋。</p>
+        <div class="actions">
+          <a class="btn btn-primary magnetic" href="#particles" data-strength="0.42"><span class="mag-inner">探索技術</span></a>
+          <a class="btn btn-ghost magnetic" href="#hyperspeed" data-strength="0.42"><span class="mag-inner">體驗光速</span></a>
+        </div>
+      </div>
+      <figure class="hero-logo">
+        <img src="assets/img/elven-archer-logo.webp" width="640" height="595" alt="精靈射手 ELVEN ARCHER 標誌：長髮尖耳、背有羽翼的精靈線稿">
+      </figure>
+    </div>
+    <a class="scroll-hint" href="#particles" aria-label="往下捲動">往下探索</a>
+  </section>
+
+  <!-- 特效 1：互動粒子 -->
+  <section class="band fx" id="particles" data-fx="particles" aria-labelledby="p-title">
+    <div class="fx-layer" id="particles-bg" aria-hidden="true"></div>
+    <div class="fx-fallback particles-fallback" aria-hidden="true"></div>
+    <div class="wrap band-inner">
+      <p class="fx-tag"><span>特效 1</span>互動粒子 Interactive Particles · tsParticles</p>
+      <h2 id="p-title">每個節點，都是一支瞄準中的箭</h2>
+      <p class="lead">粒子依距離自動連線成神經網格。滑鼠靠近時節點散開，離開後重新聚合；點一下可以再放出新的節點。</p>
+      <ul class="cards">
+        <li class="card">
+          <h3>光子神經網格</h3>
+          <p>以光取代電子傳遞訊號，節點之間的連線就是即時運算的路徑。</p>
+        </li>
+        <li class="card">
+          <h3>鷹眼視覺 AI</h3>
+          <p>辨識速度與準度一起提升，從產線瑕疵到城市交通都能鎖定目標。</p>
+        </li>
+        <li class="card">
+          <h3>邊緣同步</h3>
+          <p>分散在各地的裝置像一支隊伍，資料在附近處理，不必繞回雲端。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 特效 3：宇宙星空 -->
+  <section class="band fx" id="starfield" data-fx="stars" aria-labelledby="s-title">
+    <canvas class="fx-canvas" id="star-canvas" aria-hidden="true"></canvas>
+    <div class="wrap band-inner">
+      <p class="fx-tag"><span>特效 3</span>宇宙星空 Starfield · Canvas 2D</p>
+      <h2 id="s-title">把目光放到星系的尺度</h2>
+      <p class="lead">三層遠近不同的星星會隨滑鼠產生視差，星雲緩緩飄移，流星不定時劃過。</p>
+      <ol class="road">
+        <li><b>第一站</b><span>地面光子資料中心上線</span></li>
+        <li><b>第二站</b><span>低軌衛星邊緣運算節點</span></li>
+        <li><b>第三站</b><span>星際級延遲容忍網路</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 特效 4：光速穿越 -->
+  <section class="band fx hyper" id="hyperspeed" data-fx="hyper" aria-labelledby="h-title">
+    <canvas class="fx-canvas" id="hyper-canvas" aria-hidden="true"></canvas>
+    <div class="fx-fallback hyper-fallback" aria-hidden="true"></div>
+    <div class="wrap band-inner center">
+      <p class="fx-tag"><span>特效 4</span>光速穿越 Hyperspeed · WebGL</p>
+      <h2 id="h-title">按住，進入光速</h2>
+      <p class="lead">光線從中心向外延伸。按住按鈕（或按住空白鍵、在畫面上長按）加速，放開就慢慢減速。</p>
+      <button class="btn btn-primary btn-xl magnetic" id="boost" type="button" data-strength="0.35" aria-describedby="speed-label"><span class="mag-inner">按住加速</span></button>
+      <div class="meter" aria-hidden="true"><i id="speed-bar"></i></div>
+      <p class="meter-label" id="speed-label" aria-live="off">速度 <output id="speed-out">0</output>%</p>
+    </div>
+  </section>
+
+  <!-- 特效 5：磁吸按鈕 -->
+  <section class="band contact" id="contact" aria-labelledby="c-title">
+    <div class="wrap band-inner center">
+      <p class="fx-tag"><span>特效 5</span>磁吸按鈕 Magnetic Button · 彈簧物理</p>
+      <h2 id="c-title">準備好瞄準下一個目標了嗎？</h2>
+      <p class="lead">把滑鼠慢慢移近下面的按鈕，它們會被吸過來，離開後彈回原位。</p>
+      <div class="actions center">
+        <button class="btn btn-primary btn-xl magnetic" type="button" data-strength="0.45" data-msg="這是虛構公司的示範網站，不會送出任何資料。"><span class="mag-inner">預約展示</span></button>
+        <button class="btn btn-ghost btn-xl magnetic" type="button" data-strength="0.45" data-msg="感謝你的興趣！這裡只是特效練習，沒有真的合作窗口。"><span class="mag-inner">合作洽詢</span></button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img class="foot-logo" src="assets/img/elven-archer-mark-96.webp" width="56" height="56" alt="">
+    <div>
+      <p><b>精靈射手 ELVEN ARCHER</b>　虛構公司，僅供網頁特效課程練習，內容皆為示意。</p>
+      <p class="credits">開源元件：<a href="https://github.com/mrdoob/three.js" rel="noopener">three.js 0.188.0</a>（MIT）、<a href="https://github.com/tsparticles/tsparticles" rel="noopener">tsParticles 4.6.0</a>（MIT）。授權全文見 assets/vendor 內 LICENSE 與 README。</p>
+    </div>
+  </div>
+</footer>
+
+<div class="perf" id="perf">
+  <button class="perf-btn" id="perf-btn" type="button" aria-expanded="false" aria-controls="perf-panel">效能：<span id="perf-now">偵測中</span></button>
+  <div class="perf-panel" id="perf-panel" hidden>
+    <p class="perf-title">特效品質</p>
+    <label><input type="radio" name="q" value="auto" checked> 自動（依裝置與流暢度調整）</label>
+    <label><input type="radio" name="q" value="high"> 高畫質</label>
+    <label><input type="radio" name="q" value="low"> 省電（降低解析度與數量）</label>
+    <label><input type="radio" name="q" value="static"> 靜態（不播放動畫）</label>
+    <p class="perf-note" id="perf-note"></p>
+  </div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
