@@ -24,8 +24,12 @@ export function createMagnetic(elements) {
       const dist = Math.hypot(dx, dy);
       if (dist < reach) {
         const pull = 1 - dist / reach;
-        it.tx = dx * it.strength * (0.55 + pull * 0.45);
-        it.ty = dy * it.strength * (0.55 + pull * 0.45);
+        let tx = dx * it.strength * (0.55 + pull * 0.45);
+        let ty = dy * it.strength * (0.55 + pull * 0.45);
+        const max = Math.min(r.height * 0.45, 26); // 位移上限，避免相鄰按鈕互相重疊
+        const len = Math.hypot(tx, ty);
+        if (len > max) { tx *= max / len; ty *= max / len; }
+        it.tx = tx; it.ty = ty;
         it.el.classList.add("is-near");
         it.el.style.setProperty("--mx", `${((e.clientX - (r.left)) / r.width) * 100}%`);
         it.el.style.setProperty("--my", `${((e.clientY - (r.top)) / r.height) * 100}%`);

@@ -52,7 +52,7 @@ function report(tag, err) {
   if (!debug) return;
   if (!debugBox) {
     debugBox = document.createElement("pre");
-    debugBox.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:99;max-width:min(520px,90vw);max-height:40vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:rgba(0,0,0,.85);color:#8be9ff;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap";
+    debugBox.style.cssText = "position:fixed;right:12px;top:84px;z-index:99;max-width:min(520px,90vw);max-height:40vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:rgba(0,0,0,.85);color:#8be9ff;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap";
     document.body.appendChild(debugBox);
   }
   debugBox.textContent += `[${tag}] ${err && err.message ? err.message : err}\n`;
