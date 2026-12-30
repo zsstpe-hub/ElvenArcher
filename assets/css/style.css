@@ -85,9 +85,10 @@ p { margin: 0 0 1em; }
 #particles { background: radial-gradient(ellipse at 20% 0%, #0f1a36 0%, var(--bg) 60%); }
 #particles .fx-layer canvas { display: block; }
 .particles-fallback { background: radial-gradient(circle, rgba(139, 233, 255, 0.55) 1.2px, transparent 1.6px) 0 0 / 46px 46px, radial-gradient(circle, rgba(164, 139, 255, 0.4) 1px, transparent 1.4px) 23px 23px / 46px 46px; mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%); }
-.cards { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.card { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(20, 30, 56, 0.72), rgba(8, 12, 24, 0.72)); backdrop-filter: blur(8px); }
-.card p { color: var(--mute); margin: 0; }
+.cards { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 840px; }
+.card { padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(20, 30, 56, 0.38), rgba(8, 12, 24, 0.3)); backdrop-filter: blur(2px); }
+.card h3 { font-size: 1.02rem; margin-bottom: 0.3em; }
+.card p { color: var(--mute); margin: 0; font-size: 0.9rem; line-height: 1.55; }
 .card h3 { color: #fff; }
 
 /* 星空 */
