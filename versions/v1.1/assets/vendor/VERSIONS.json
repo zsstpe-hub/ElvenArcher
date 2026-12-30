@@ -1,0 +1,13 @@
+{
+  "three": {
+    "version": "0.188.0",
+    "license": "MIT",
+    "source": "https://github.com/mrdoob/three.js"
+  },
+  "@tsparticles/slim": {
+    "version": "4.6.0",
+    "license": "MIT",
+    "source": "https://github.com/tsparticles/tsparticles"
+  },
+  "builtAt": "2026-12-30T06:47:51.700Z"
+}

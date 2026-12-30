@@ -41,6 +41,29 @@ function resolveLevel() {
   document.documentElement.classList.toggle("is-static", level === "static");
 }
 
+// ---- 除錯：網址加 ?debug=1 會在畫面右下角列出 WebGL 資訊與錯誤，方便截圖回報 ----
+const debug = new URLSearchParams(location.search).has("debug");
+let debugBox = null;
+function report(tag, err) {
+  console.warn(`[${tag}]`, err);
+  if (!debug) return;
+  if (!debugBox) {
+    debugBox = document.createElement("pre");
+    debugBox.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:99;max-width:min(520px,90vw);max-height:40vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:rgba(0,0,0,.85);color:#8be9ff;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap";
+    document.body.appendChild(debugBox);
+  }
+  debugBox.textContent += `[${tag}] ${err && err.message ? err.message : err}\n`;
+}
+if (debug) {
+  addEventListener("error", (e) => report("error", e.message + " @ " + (e.filename || "").split("/").pop() + ":" + e.lineno));
+  addEventListener("unhandledrejection", (e) => report("promise", e.reason));
+  try {
+    const c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl");
+    const ext = g && g.getExtension("WEBGL_debug_renderer_info");
+    report("webgl", g ? `${g instanceof (window.WebGL2RenderingContext || Object) ? "WebGL2" : "WebGL1"} ${ext ? g.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ""}` : "不支援");
+  } catch (e) { report("webgl", e); }
+}
+
 // ---- 特效註冊 ----
 const defs = {
   chrome: {
@@ -58,8 +81,18 @@ const defs = {
   },
   hyper: {
     section: $("#hyperspeed"),
-    needsWebGL: true,
-    create: async (q, fail) => (await import("./effects/hyperspeed.js")).createHyperspeed($("#hyper-canvas"), { quality: q, onFail: fail, onSpeed: showSpeed }),
+    // 有 WebGL 用 three.js 版；沒有或建立失敗就改用 Canvas 2D 版，按住加速一樣能用
+    create: async (q) => {
+      const canvas = $("#hyper-canvas");
+      if (webgl) {
+        let failed = false;
+        const fx = await (await import("./effects/hyperspeed.js")).createHyperspeed(canvas, { quality: q, onFail: (e) => { failed = true; report("hyper-webgl", e); }, onSpeed: showSpeed });
+        if (fx && !failed) return fx;
+      }
+      const fresh = canvas.cloneNode(); // 已拿過 WebGL context 的 canvas 不能再拿 2D，換一張
+      canvas.replaceWith(fresh);
+      return (await import("./effects/hyperspeed-2d.js")).createHyperspeed2D(fresh, { quality: q, onSpeed: showSpeed });
+    },
   },
 };
 const state = Object.fromEntries(Object.keys(defs).map((k) => [k, { fx: null, visible: false, near: false, pending: null, gen: 0 }]));
@@ -71,13 +104,13 @@ async function ensure(key) {
   if (s.fx || s.pending) return s.pending;
   if (d.needsWebGL && !webgl) { markNoWebGL(key); return null; }
   const gen = s.gen;
-  s.pending = d.create(level, (err) => { console.warn(`[${key}] 特效無法啟動，改用靜態背景`, err); markNoWebGL(key); })
-    .catch((err) => { console.warn(`[${key}] 建立失敗`, err); markNoWebGL(key); return null; })
+  s.pending = d.create(level, (err) => { report(key, err); markNoWebGL(key); })
+    .catch((err) => { report(key, err); markNoWebGL(key); return null; })
     .then((fx) => {
       s.pending = null;
       if (gen !== s.gen) { fx?.destroy(); return null; } // 期間品質已切換
       s.fx = fx;
-      if (fx) { if (level === "static") fx.renderStatic(); else if (s.visible && !document.hidden) fx.start(); }
+      if (fx) { if (level === "static") fx.renderStatic(); else if (s.visible && !document.hidden) fx.start(); if (debug) report(key, "已啟動（" + LEVELS[level] + "）"); }
       return fx;
     });
   return s.pending;
@@ -179,7 +212,7 @@ function monitor(now) {
 const perfBtn = $("#perf-btn"), panel = $("#perf-panel");
 function updatePanel() {
   $("#perf-now").textContent = (mode === "auto" ? "自動・" : "") + LEVELS[level];
-  $("#perf-note").textContent = why + (webgl ? "" : "；此瀏覽器不支援 WebGL，液態金屬與光速改用靜態背景");
+  $("#perf-note").textContent = why + (webgl ? "" : "；此瀏覽器不支援 WebGL，液態金屬改用靜態背景、光速改用 Canvas 2D 版");
   const r = panel.querySelector(`input[value="${mode}"]`); if (r) r.checked = true;
 }
 perfBtn.addEventListener("click", () => {
