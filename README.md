@@ -55,3 +55,5 @@ npm run serve        # 在 http://localhost:8080 預覽（ES Modules 不能用 f
 ## 版本
 
 - `versions/` 保存每個版本的完整快照，`versions/index.html` 列出各版。
+- v1.0（2026-12-30）：五種特效、精靈射手線稿 logo、效能面板。
+- v1.1（2026-12-30）：光速穿越加 Canvas 2D 降級版、`?debug=1` 除錯面板、資源加版本參數避免快取。
